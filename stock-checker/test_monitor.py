@@ -1,6 +1,11 @@
 import copy
 import unittest
-from monitor import parse_alo, parse_lulu_sizes, parse_lulu_colors, product_changes, collection_changes, normalize_size, ShopError
+from argparse import Namespace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import json
+from monitor import parse_alo, parse_lulu_sizes, parse_lulu_colors, product_changes, collection_changes, normalize_size, ShopError, run
 
 ALERTS = {k: True for k in ("restock","sold_out","new_color","new_size","price","initial_stock")}
 PRODUCT = {"name":"Jacket","url":"https://www.example.com","sizes":["L"]}
@@ -68,6 +73,14 @@ class MonitorTests(unittest.TestCase):
         new,lines=collection_changes(old,two,True)
         self.assertIn("B",lines[0])
         self.assertEqual(collection_changes(new,one,True)[1],[])
+    def test_paused_shop_does_not_make_requests(self):
+        with TemporaryDirectory() as d:
+            config=Path(d)/"config.json"
+            config.write_text(json.dumps({"products":[{"id":"lulu","shop":"lululemon","name":"Jacket","url":"https://www.eu.lululemon.com/en-lu/p/test/prod1.html","sizes":["L"]}],"collections":[],"alerts":ALERTS,"paused_shops":{"lululemon":"HTTP 403"}}))
+            with patch("monitor.Lulu.product") as fetch:
+                result=run(Namespace(config=str(config),state=str(Path(d)/"state.json"),dry_run=True,telegram_test=False,only=None))
+                self.assertEqual(result,0)
+                fetch.assert_not_called()
     def test_sizes(self):
         self.assertEqual(normalize_size("xxxl"),"3XL")
         self.assertEqual(normalize_size("xxl"),"2XL")

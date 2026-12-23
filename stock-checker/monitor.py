@@ -420,6 +420,8 @@ def run(args):
     shops = {"alo":Alo(pause), "lululemon":Lulu(pause)}
     blocked = state.setdefault("blocked", {})
     denied = set()
+    paused = config.get("paused_shops", {})
+    announced_pauses = set()
     failed = False
     def persist():
         if not args.dry_run:
@@ -448,6 +450,11 @@ def run(args):
             if args.only and item["shop"] != args.only:
                 continue
             shop = item["shop"]
+            if shop in paused:
+                if shop not in announced_pauses:
+                    print(f"Gepauzeerd: {shop} — {paused[shop]}", flush=True)
+                    announced_pauses.add(shop)
+                continue
             if shop in denied or blocked.get(shop, 0) > time.time():
                 report_error(item, "Webshop weigert toegang: 24 uur pauze voor deze webshop.")
                 continue

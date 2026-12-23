@@ -2,6 +2,12 @@
 
 Uitgebreide versie van je persoonlijke voorraadchecker. De oude `check_stock.py` en `config.json` in de hoofdmap zijn ongewijzigd. De nieuwe monitor gebruikt uitsluitend de bestanden in `stock-checker/`.
 
+## Status na de eerste GitHub-test
+
+- **Alo Yoga werkt:** beide producten (4 kleurproducten per model, telkens 8 bevestigde maatvarianten) en de New Arrivals-pagina (40 productstijlen tijdens de test) zijn met succes gelezen vanaf de echte GitHub-runner.
+- **Lululemon gepauzeerd:** de eerste echte GitHub-run gaf HTTP 403. De vier Lululemon-producten en de collectie blijven behouden in de configuratie, maar zijn voorlopig niet actief. Dit voorkomt herhaalde geweigerde aanvragen. Alleen hervatten nadat je hebt vastgesteld dat de webshop de gebruikte controlemethode toestaat; verwijder dan de sleutel `lululemon` in `paused_shops`. Gebruik intussen de officiële restockmelding van Lululemon voor gewenste kleur/maat waar die wordt aangeboden.
+- Telegram-verzending moet nog worden geverifieerd met jouw eigen secrets.
+
 ## Producten
 
 | Winkel | Product | Maat | Kleuren |
@@ -72,6 +78,6 @@ python -m playwright install chromium
 python monitor.py --only lululemon --dry-run
 ```
 
-Bij ontwikkeling zijn beide Alo-producten en de Alo-collectie live getest, en de Lululemon-velden zijn geïnspecteerd in een echte Chrome-productpagina. De GitHub-run bepaalt of de webshop vanaf GitHub bereikbaar is. Een gewone HTTP-aanvraag naar Lululemon kreeg tijdens ontwikkeling HTTP 403, dus bereikbaarheid is niet gegarandeerd.
+De twee Alo-producten en de Alo-collectie zijn succesvol getest vanaf GitHub. De Lululemon-velden zijn geïnspecteerd in een echte Chrome-productpagina, maar GitHub kreeg HTTP 403 toen de gewone browser de productpagina probeerde te openen; deze bron is gepauzeerd.
 
 Documentatie: [GitHub Actions](https://docs.github.com/en/actions), [Telegram Bot API](https://core.telegram.org/bots/api), [Shopify Ajax API](https://shopify.dev/docs/api/ajax/reference/product).
