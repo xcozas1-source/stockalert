@@ -360,6 +360,73 @@ def collection_changes(previous, current, enabled):
     return {**old, **current}, sorted(lines)
 
 
+def telegram_api(token, method, payload):
+    """Call the Bot API without printing credentials, raw errors or chat details."""
+    if not re.fullmatch(r"\d+:[A-Za-z0-9_-]+", token):
+        raise ShopError("Voeg een geldig TELEGRAM_BOT_TOKEN toe als GitHub Secret.")
+    try:
+        req = Request(
+            f"https://api.telegram.org/bot{token}/{method}",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urlopen(req, timeout=20) as response:
+            result = json.load(response)
+        if result.get("ok") is not True:
+            raise ValueError()
+        return result.get("result")
+    except Exception:
+        raise ShopError("Telegram-aanvraag mislukt; controleer het token en je botinstellingen.") from None
+
+
+def choose_setup_chat(updates, now):
+    """Only accept a recent, explicit setup request in a private chat."""
+    if not isinstance(updates, list):
+        raise ShopError("Ongeldig antwoord van Telegram.")
+    candidates = set()
+    for update in updates:
+        if not isinstance(update, dict):
+            continue
+        msg = update.get("message") or {}
+        chat = msg.get("chat") or {}
+        sender = msg.get("from") or {}
+        date = msg.get("date")
+        chat_id = chat.get("id")
+        if (
+            chat.get("type") == "private"
+            and sender.get("id") == chat_id
+            and not sender.get("is_bot")
+            and type(chat_id) is int and chat_id > 0
+            and type(date) is int and now - 900 <= date <= now + 60
+            and msg.get("text", "").strip() == "/stockalert_setup"
+        ):
+            candidates.add(chat_id)
+    if len(candidates) != 1:
+        raise ShopError(
+            "Geen unieke recente privéchat gevonden. Stuur /stockalert_setup naar je eigen bot "
+            "en start deze stap opnieuw. Bij meerdere chats: gebruik je lokale chat-ID-hulpmiddel."
+        )
+    return candidates.pop()
+
+
+def telegram_chat_setup():
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    updates = telegram_api(token, "getUpdates", {"limit": 100, "timeout": 0})
+    chat_id = choose_setup_chat(updates, int(time.time()))
+    telegram_api(token, "sendMessage", {
+        "chat_id": chat_id,
+        "text": (
+            "✅ StockAlert: je Telegram-verbinding werkt.\n\n"
+            f"Je TELEGRAM_CHAT_ID is: {chat_id}\n\n"
+            "Voeg dit getal toe als repository secret TELEGRAM_CHAT_ID op GitHub. "
+            "Start daarna de workflow in modus telegram-test of live."
+        ),
+        "link_preview_options": {"is_disabled": True},
+    })
+    print("Chat-ID is uitsluitend naar de bevestigde privéchat verzonden.", flush=True)
+    return 0
+
+
 class Telegram:
     def __init__(self, dry_run=False):
         self.dry_run = dry_run
@@ -383,19 +450,11 @@ class Telegram:
             if self.dry_run:
                 print(text, flush=True)
                 continue
-            # Never log the token, chat id, URL or the exception from this request.
-            req = Request(
-                f"https://api.telegram.org/bot{self.token}/sendMessage",
-                data=json.dumps({"chat_id": self.chat, "text": text,
-                                "link_preview_options": {"is_disabled":True}}).encode(),
-                headers={"Content-Type":"application/json"})
-            try:
-                with urlopen(req, timeout=20) as response:
-                    result = json.load(response)
-                if result.get("ok") is not True:
-                    raise ValueError()
-            except Exception:
-                raise ShopError("Telegram-verzending mislukt; controleer de secrets en /start.") from None
+            telegram_api(self.token, "sendMessage", {
+                "chat_id": self.chat,
+                "text": text,
+                "link_preview_options": {"is_disabled": True},
+            })
             time.sleep(0.35)
 
 
@@ -505,9 +564,14 @@ def main():
     parser.add_argument("--state",default=str(ROOT/"state.json"))
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--telegram-test",action="store_true")
+    parser.add_argument("--telegram-chat-setup",action="store_true")
     parser.add_argument("--only",choices=["alo","lululemon"])
     args = parser.parse_args()
     try:
+        if args.telegram_chat_setup:
+            if args.dry_run:
+                raise ShopError("Chat-ID setup is geen droogtest.")
+            return telegram_chat_setup()
         return run(args)
     except ShopError as exc:
         print(f"FOUT: {exc}",file=sys.stderr)

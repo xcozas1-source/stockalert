@@ -33,13 +33,7 @@ Voor de artikelen zonder opgegeven maat gebruik ik L bij jassen en M bij broeken
    | TELEGRAM_CHAT_ID | Het getal van je persoonlijke chat-ID |
 
    Zet deze waarden nooit in een bestand, commit, publieke log of chat met ChatGPT.
-4. Ontbreekt het chat-ID? Download het hulpmiddel [get_chat_id.ps1](get_chat_id.ps1). Open PowerShell in de map waarin het staat en voer lokaal uit:
-
-   ```powershell
-   powershell -NoProfile -File .\get_chat_id.ps1
-   ```
-
-   Het vraagt je bot-token verborgen en toont alleen de ID van privéchats die je bot een bericht stuurden. Als je computer lokale scripts blokkeert, kopieer de scriptinhoud naar PowerShell in plaats van beveiligingsinstellingen te verlagen.
+4. Ontbreekt het chat-ID? Stuur in de privéchat met je eigen bot het commando `/stockalert_setup`. Ga binnen 15 minuten naar [Actions / Stock checker](https://github.com/xcozas1-source/stockalert/actions/workflows/stock-check.yml), klik **Run workflow**, selecteer `chat-id` en start de run. De bot zoekt uitsluitend een recente, unieke privéchat met dit commando en stuurt het getal privé terug via Telegram (niet in de openbare workflowlog). Sla het getal op als repository secret `TELEGRAM_CHAT_ID`. Als meerdere chats het commando stuurden of er een webhook actief is, stopt deze stap veilig. Je kunt eventueel [get_chat_id.ps1](get_chat_id.ps1) lokaal gebruiken.
 5. Ga naar [Actions / Stock checker](https://github.com/xcozas1-source/stockalert/actions/workflows/stock-check.yml) en klik **Run workflow**. Kies `telegram-test` en klik op de groene Run workflow-knop. Je bot stuurt een testbericht.
 6. Start daarna nog een run met modus `live`. De monitor geeft een eerste overzicht van beschikbare gekozen maten. Vervolgens draait GitHub vanzelf om de 15 minuten (minuut 7, 22, 37 en 52 van elk uur).
 7. Je computer mag uit. De openbare repository gebruikt de normale gratis GitHub-hosted Linux runner. De code, productvoorkeuren, voorraadstatus en logs zijn openbaar; Telegram-geheimen blijven privé. GitHub kan geplande runs vertragen of overslaan.
@@ -52,7 +46,7 @@ Voor de artikelen zonder opgegeven maat gebruik ik L bij jassen en M bij broeken
 - Bij voorraad- of prijsvelden die ontbreken bewaart hij oude informatie in plaats van die ten onrechte als uitverkocht of prijsdaling te melden.
 - Status staat in `stock-checker/state.json` en wordt alleen opgeslagen na succesvolle verzending. Geen chat-ID of token in de status. Dubbele meldingen worden normaal voorkomen (een onderbroken run na Telegram-verzending maar vóór de statuscommit kan opnieuw melden).
 - Bij HTTP 401/403/429 of expliciete menselijke verificatie stopt de controle van die webshop 24 uur; geen CAPTCHA-bypass, proxy of stealth. Respecteer de voorwaarden en verzoeklimieten. Bij herhaalde weigering moet je deze bron uitschakelen of officiële restockmeldingen gebruiken.
-- De workflow start bij wijzigingen in de monitor een droogtest; die schrijft geen voorraadstatus en stuurt geen Telegram-meldingen. Handmatig kan modus `dry-run` hetzelfde uitvoeren. De lichtgewicht test `telegram-test` vereist geen browser.
+- De workflow start bij wijzigingen in de monitor een droogtest; die schrijft geen voorraadstatus en stuurt geen Telegram-meldingen. Handmatig kan modus `dry-run` hetzelfde uitvoeren. De lichtgewicht test `telegram-test` en eenmalige modus `chat-id` vereisen geen browser.
 - Als je secrets nog ontbreken, slaan geplande controles de installatie en voorraadcontrole over. Handmatige echte runs melden dat de secrets ontbreken.
 
 ## Instellingen

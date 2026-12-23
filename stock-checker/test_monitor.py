@@ -5,7 +5,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json
-from monitor import parse_alo, parse_lulu_sizes, parse_lulu_colors, product_changes, collection_changes, normalize_size, ShopError, run
+import os
+import time
+import io
+from contextlib import redirect_stdout
+from monitor import parse_alo, parse_lulu_sizes, parse_lulu_colors, product_changes, collection_changes, normalize_size, ShopError, run, choose_setup_chat, telegram_chat_setup
 
 ALERTS = {k: True for k in ("restock","sold_out","new_color","new_size","price","initial_stock")}
 PRODUCT = {"name":"Jacket","url":"https://www.example.com","sizes":["L"]}
@@ -81,6 +85,28 @@ class MonitorTests(unittest.TestCase):
                 result=run(Namespace(config=str(config),state=str(Path(d)/"state.json"),dry_run=True,telegram_test=False,only=None))
                 self.assertEqual(result,0)
                 fetch.assert_not_called()
+    def test_setup_chat_filters_other_messages(self):
+        now=200000
+        def message(chat_id, text="/stockalert_setup", kind="private", date=now):
+            return {"message":{"chat":{"type":kind,"id":chat_id},"from":{"id":chat_id,"is_bot":False},"text":text,"date":date}}
+        updates=[message(111),message(222,"/start"),message(333,kind="group"),message(444,date=now-901),message(111)]
+        self.assertEqual(choose_setup_chat(updates,now),111)
+        with self.assertRaises(ShopError):
+            choose_setup_chat([message(111),message(222)],now)
+        with self.assertRaises(ShopError):
+            choose_setup_chat([message(111,date=now-901)],now)
+
+    def test_setup_only_sends_to_private_chat_and_hides_id(self):
+        now=int(time.time())
+        updates=[{"message":{"chat":{"type":"private","id":123456789},"from":{"id":123456789,"is_bot":False},"text":"/stockalert_setup","date":now}}]
+        with patch.dict(os.environ,{"TELEGRAM_BOT_TOKEN":"123:fake_test_only"}), patch("monitor.telegram_api",side_effect=[updates,{}]) as api:
+            output=io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(telegram_chat_setup(),0)
+            self.assertNotIn("123456789",output.getvalue())
+            self.assertNotIn("fake_test_only",output.getvalue())
+            self.assertEqual(api.call_args_list[1].args[1],"sendMessage")
+            self.assertEqual(api.call_args_list[1].args[2]["chat_id"],123456789)
     def test_sizes(self):
         self.assertEqual(normalize_size("xxxl"),"3XL")
         self.assertEqual(normalize_size("xxl"),"2XL")

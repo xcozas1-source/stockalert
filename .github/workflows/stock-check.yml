@@ -17,6 +17,7 @@ name: Stock checker
         options:
           - live
           - telegram-test
+          - chat-id
           - dry-run
         default: live
 permissions:
@@ -47,6 +48,8 @@ jobs:
           python -c 'import json; c=json.load(open("stock-checker/config.json")); print("browser_required="+str("lululemon" not in c.get("paused_shops", {})).lower())' >> "$GITHUB_OUTPUT"
           if [ "$RUN_MODE" = "dry-run" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
+          elif [ "$RUN_MODE" = "chat-id" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
           elif [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
@@ -59,13 +62,18 @@ jobs:
         working-directory: stock-checker
         run: python -m unittest -v
       - name: Installeer browser
-        if: steps.gate.outputs.enabled == 'true' && env.RUN_MODE != 'telegram-test' && steps.gate.outputs.browser_required == 'true'
+        if: steps.gate.outputs.enabled == 'true' && (env.RUN_MODE == 'live' || env.RUN_MODE == 'dry-run') && steps.gate.outputs.browser_required == 'true'
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Droogtest webshops (geen Telegram)
         if: steps.gate.outputs.enabled == 'true' && env.RUN_MODE == 'dry-run'
         run: python stock-checker/monitor.py --dry-run
+      - name: Stuur chat-ID privé via Telegram
+        if: steps.gate.outputs.enabled == 'true' && env.RUN_MODE == 'chat-id'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_TOKEN }}
+        run: python stock-checker/monitor.py --telegram-chat-setup
       - name: Telegram test
         if: steps.gate.outputs.enabled == 'true' && env.RUN_MODE == 'telegram-test'
         env:
