@@ -1,0 +1,16 @@
+{
+  "products": [
+    {"id":"pace-breaker-jacket","shop":"lululemon","name":"Pace Breaker Jacket","url":"https://www.eu.lululemon.com/en-lu/p/pace-breaker-jacket/prod11670131.html?dwvar_prod11670131_color=1179","sizes":["L"]},
+    {"id":"pace-breaker-jogger","shop":"lululemon","name":"Pace Breaker Jogger Regular","url":"https://www.eu.lululemon.com/en-lu/p/pace-breaker-jogger-regular/prod11750072.html?dwvar_prod11750072_color=072760","sizes":["M"],"priority_colors":["navy"]},
+    {"id":"cross-chill-jacket","shop":"lululemon","name":"Cross Chill City-to-Trail Jacket","url":"https://www.eu.lululemon.com/en-lu/p/mens-cross-chill-city-to-trail-jacket/prod20005735.html","sizes":["L"]},
+    {"id":"zeroed-in-pant","shop":"lululemon","name":"Zeroed In Slim-Fit Pant Regular","url":"https://www.eu.lululemon.com/en-lu/p/zeroed-in-slim-fit-pant-regular/prod11740101.html?dwvar_prod11740101_color=080186","sizes":["M"]},
+    {"id":"elemental-jacket","shop":"alo","name":"Elemental Full Zip Jacket","url":"https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-espresso?variant=50661911200103","sizes":["L","M"]},
+    {"id":"repetition-pant","shop":"alo","name":"Repetition Pant","url":"https://www.aloyoga.com/fr-be/products/m5230r-repetition-pant-espresso?variant=50661912772967","sizes":["M","L"]}
+  ],
+  "collections": [
+    {"id":"lululemon-new","shop":"lululemon","name":"Lululemon – Men's What's New","url":"https://www.eu.lululemon.com/en-lu/c/mens/collections/whats-new"},
+    {"id":"alo-new","shop":"alo","name":"Alo Yoga – Men's New Arrivals","url":"https://www.aloyoga.com/fr-be/collections/mens-new-arrivals"}
+  ],
+  "alerts":{"restock":true,"sold_out":true,"new_color":true,"new_size":true,"price":true,"new_product":true,"initial_stock":true,"errors":true},
+  "request_pause_seconds":1.5
+}
