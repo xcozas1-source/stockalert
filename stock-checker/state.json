@@ -70,6 +70,10 @@
         "name": "M4182R Stage Sweater Puffer Black",
         "url": "https://www.aloyoga.com/fr-be/products/m4182r-stage-sweater-puffer-black"
       },
+      "m4239r": {
+        "name": "M4239R Sherpa Mixed Terrain 1 4 Zip Pullover Navy",
+        "url": "https://www.aloyoga.com/fr-be/products/m4239r-sherpa-mixed-terrain-1-4-zip-pullover-navy"
+      },
       "m5001r": {
         "name": "M5001R Chill Vintage Wash Sweatpant Gravel Wash",
         "url": "https://www.aloyoga.com/fr-be/products/m5001r-chill-vintage-wash-sweatpant-gravel-wash"
@@ -207,7 +211,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-black?variant=43774090444980"
         },
         "m4185r-elemental-full-zip-jacket-espresso:L": {
-          "available": false,
+          "available": true,
           "color": "Espresso",
           "color_id": "m4185r-elemental-full-zip-jacket-espresso",
           "price": "€198,00",
