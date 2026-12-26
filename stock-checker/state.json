@@ -253,7 +253,7 @@
       },
       "variants": {
         "m5230r-repetition-pant-anthracite:L": {
-          "available": true,
+          "available": false,
           "color": "Anthracite",
           "color_id": "m5230r-repetition-pant-anthracite",
           "price": "€128,00",
