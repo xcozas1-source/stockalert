@@ -187,7 +187,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-anthracite?variant=50662280921447"
         },
         "m4185r-elemental-full-zip-jacket-anthracite:M": {
-          "available": false,
+          "available": true,
           "color": "Anthracite",
           "color_id": "m4185r-elemental-full-zip-jacket-anthracite",
           "price": "€198,00",
@@ -203,7 +203,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-black?variant=43774090477748"
         },
         "m4185r-elemental-full-zip-jacket-black:M": {
-          "available": false,
+          "available": true,
           "color": "Black",
           "color_id": "m4185r-elemental-full-zip-jacket-black",
           "price": "€198,00",
@@ -211,7 +211,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-black?variant=43774090444980"
         },
         "m4185r-elemental-full-zip-jacket-espresso:L": {
-          "available": false,
+          "available": true,
           "color": "Espresso",
           "color_id": "m4185r-elemental-full-zip-jacket-espresso",
           "price": "€198,00",
@@ -219,7 +219,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-espresso?variant=50661911232871"
         },
         "m4185r-elemental-full-zip-jacket-espresso:M": {
-          "available": false,
+          "available": true,
           "color": "Espresso",
           "color_id": "m4185r-elemental-full-zip-jacket-espresso",
           "price": "€198,00",
@@ -309,7 +309,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m5230r-repetition-pant-gravel?variant=50661913133415"
         },
         "m5230r-repetition-pant-gravel:M": {
-          "available": false,
+          "available": true,
           "color": "Gravel",
           "color_id": "m5230r-repetition-pant-gravel",
           "price": "€128,00",
