@@ -253,7 +253,7 @@
       },
       "variants": {
         "m5230r-repetition-pant-anthracite:L": {
-          "available": false,
+          "available": true,
           "color": "Anthracite",
           "color_id": "m5230r-repetition-pant-anthracite",
           "price": "€128,00",
@@ -261,7 +261,7 @@
           "url": "https://www.aloyoga.com/fr-be/products/m5230r-repetition-pant-anthracite?variant=50661732090215"
         },
         "m5230r-repetition-pant-anthracite:M": {
-          "available": true,
+          "available": false,
           "color": "Anthracite",
           "color_id": "m5230r-repetition-pant-anthracite",
           "price": "€128,00",
