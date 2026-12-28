@@ -75,8 +75,11 @@ def main():
                 continue
             key, avail = str(v["id"]), bool(v["available"])
             print(f"{p['name']} - maat {size}: {'OP VOORRAAD' if avail else 'uitverkocht'}")
-            if avail and not seen.get(key):
-                msg = (f"Op voorraad!\n{p['name']}\nMaat: {size}\n"
+            prev = seen.get(key)  # None = nog nooit gezien
+            changed = (avail if prev is None else prev != avail)
+            if changed:
+                status = "Op voorraad!" if avail else "Weer uitverkocht."
+                msg = (f"{status}\n{p['name']}\nMaat: {size}\n"
                        f"Prijs: EUR {v['price'] / 100:.2f}\n{base}?variant={key}")
                 if DRY_RUN:
                     print("  (dry-run) zou sturen:\n" + msg)
