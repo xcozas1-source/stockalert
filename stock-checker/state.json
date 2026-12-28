@@ -175,11 +175,12 @@
         "m4185r-elemental-full-zip-jacket-anthracite": "Anthracite",
         "m4185r-elemental-full-zip-jacket-black": "Black",
         "m4185r-elemental-full-zip-jacket-espresso": "Espresso",
+        "m4185r-elemental-full-zip-jacket-gravel": "Gravel",
         "m4185r-elemental-full-zip-jacket-navy": "Navy"
       },
       "variants": {
         "m4185r-elemental-full-zip-jacket-anthracite:L": {
-          "available": true,
+          "available": false,
           "color": "Anthracite",
           "color_id": "m4185r-elemental-full-zip-jacket-anthracite",
           "price": "€198,00",
@@ -225,6 +226,22 @@
           "price": "€198,00",
           "size": "M",
           "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-espresso?variant=50661911200103"
+        },
+        "m4185r-elemental-full-zip-jacket-gravel:L": {
+          "available": false,
+          "color": "Gravel",
+          "color_id": "m4185r-elemental-full-zip-jacket-gravel",
+          "price": "€198,00",
+          "size": "L",
+          "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-gravel?variant=50661466603879"
+        },
+        "m4185r-elemental-full-zip-jacket-gravel:M": {
+          "available": false,
+          "color": "Gravel",
+          "color_id": "m4185r-elemental-full-zip-jacket-gravel",
+          "price": "€198,00",
+          "size": "M",
+          "url": "https://www.aloyoga.com/fr-be/products/m4185r-elemental-full-zip-jacket-gravel?variant=50661466571111"
         },
         "m4185r-elemental-full-zip-jacket-navy:L": {
           "available": true,
