@@ -180,7 +180,7 @@
       },
       "variants": {
         "m4185r-elemental-full-zip-jacket-anthracite:L": {
-          "available": false,
+          "available": true,
           "color": "Anthracite",
           "color_id": "m4185r-elemental-full-zip-jacket-anthracite",
           "price": "€198,00",
